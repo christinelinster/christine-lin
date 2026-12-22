@@ -1,0 +1,19 @@
+.heading-sketch {
+  display: inline-block;
+  width: 1.28em;
+  height: 1.28em;
+  margin-left: .21em;
+  vertical-align: -.25em;
+}
+.sketch-tail { white-space: nowrap; }
+.about-skills-title .heading-sketch { width: 1.55em; height: 1.55em; vertical-align: -.38em; }
+.contact-title .heading-sketch { width: .95em; height: .95em; vertical-align: -.12em; }
+@media (max-width: 740px) {
+  .section-head { flex-wrap: wrap; gap: 12px; }
+  .section-head h2 { font-size: min(6.1vw, 42px); }
+  .section-head h2 .heading-sketch { width: 1.4em; height: 1.4em; }
+  .container h1 { font-size: min(10vw, 52px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sketch-eyes { transition: transform 120ms ease-out; }
+}

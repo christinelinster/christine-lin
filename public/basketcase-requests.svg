@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 400" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#a7a1db" opacity=".28"/>
+    </pattern>
+    <g id="routes" stroke="#9184d9" stroke-width="2" fill="none">
+      <path d="M-10 50H90L150 110H310L430 -10M-10 90H80L140 150H270L290 130H370L510 -10M-10 130H68L120 182V218L72 266H-10M-10 310H148L192 266H318L460 408"/>
+      <path d="M170 -10V30L210 70H264L344 -10M-10 364H208L266 306H300L408 414" opacity=".6"/>
+      <g fill="#161826" stroke="#b5abfc" stroke-width="3">
+        <circle cx="90" cy="50" r="6"/><circle cx="310" cy="110" r="6"/>
+        <circle cx="120" cy="182" r="6"/><circle cx="148" cy="310" r="6"/>
+        <circle cx="208" cy="364" r="6"/>
+      </g>
+      <path d="M174 104l7 6-7 6M50 260l7 6-7 6M278 260l7 6-7 6" stroke="#e7e5fe" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  <use xlink:href="#routes"/>
+  <use xlink:href="#routes" transform="rotate(180 420 200)"/>
+  <g fill="#2b2741" stroke="#b5abfc" stroke-width="2">
+    <rect x="49" y="289" width="76" height="42" rx="10"/>
+    <rect x="670" y="69" width="88" height="42" rx="10"/>
+  </g>
+  <g fill="#e7e5fe" font-family="monospace" font-size="22" font-weight="bold" text-anchor="middle">
+    <text x="87" y="318">GET</text>
+    <text x="714" y="98">POST</text>
+  </g>
+</svg>

@@ -1,42 +1,41 @@
-import { Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import SkillTag from './SkillTag';
 import '../styles/project-card.css';
 
-export default function ProjectCard({ project, onSkillClick, highlightedSkill }) {
-  const isHighlighted = highlightedSkill && project.skills.some(skill => highlightedSkill.includes(skill));
-
+function Artwork({ project }) {
   return (
-    <div className={`project-card ${isHighlighted ? 'highlighted' : ''}`}>
-      <div className="project-content">
-        <div className="project-main-info">
-          <p className="project-overline">{project.overline}</p>
-          <h3 className="project-title">{project.title}</h3>
+    <a className={`artwork ${project.artwork}`} href={project.live || project.github}
+      target="_blank" rel="noreferrer" aria-label={`${project.title} - ${project.action || 'View source'}`}>
+      <img src={project.logo} alt="" />
+    </a>
+  );
+}
 
-          <div className="project-description-box">
-            <p className="project-description">{project.description}</p>
-          </div>
-
-          <div className="project-technologies">
-            {project.skills.map((skill) => (
-              <SkillTag
-                key={skill}
-                name={skill}
-                onClick={() => onSkillClick(skill)}
-                isHighlighted={highlightedSkill.includes(skill)}
-              />
-            ))}
+export default function ProjectCard({ project, onSkillClick, highlightedSkill = [] }) {
+  return (
+    <article className="project" id={project.artwork}>
+      {project.artwork && <Artwork project={project} />}
+      <div className="project-copy">
+        {project.artwork && <span className="category">{project.overline}</span>}
+        <div className="project-caption">
+          <h3>{project.title}</h3>
+          <div className="project-links">
+            {project.live && <a href={project.live} target="_blank" rel="noreferrer">
+              {project.action || 'View demo'} <ArrowUpRight />
+            </a>}
+            {project.github && <a href={project.github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight />
+            </a>}
           </div>
         </div>
-
-        <div className="project-links">
-          <a href={project.github} target="_blank" rel="noopener noreferrer" className={`project-link ${!project.github ? 'disabled' : ''}`} onClick={(e) => !project.github && e.preventDefault()} aria-label="GitHub Repository">
-            <Github className="project-link-icon" />
-          </a>
-          <a href={project.live} target="_blank" rel="noopener noreferrer" className={`project-link ${!project.live ? 'disabled' : ''}`} onClick={(e) => !project.live && e.preventDefault()} aria-label="Live Demo">
-            <ExternalLink className="project-link-icon" />
-          </a>
+        <p>{project.description}</p>
+        <div className="project-technologies">
+          {project.skills.map(skill => (
+            <SkillTag key={skill} name={skill} readonly={!onSkillClick}
+              onClick={() => onSkillClick(skill)} isHighlighted={highlightedSkill.includes(skill)} />
+          ))}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

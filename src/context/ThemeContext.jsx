@@ -4,9 +4,9 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [isDarkMode, setIsDarkMode] = useState(() => {
-    // Check local storage first, default to true for dark mode
+    // Check local storage first, default to light
     const savedTheme = localStorage.getItem('darkMode');
-    return savedTheme !== null ? JSON.parse(savedTheme) : true;
+    return savedTheme !== null ? JSON.parse(savedTheme) : false;
   });
 
   useEffect(() => {

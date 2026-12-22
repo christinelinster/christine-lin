@@ -1,16 +1,20 @@
 // data/skills.js
 const skills = [
   {
+    category: "AI & Memory Infrastructure",
+    items: ["MCP", "Knowledge graphs", "Vector search", "Neo4j", "pgvector"]
+  },
+  {
     category: "Languages",
     items: ["Python", "JavaScript","TypeScript", "SQL", "HTML", "CSS"]
   },
   {
     category: "Frameworks & Libs",
-    items: ["Flask", "React", "Node.js", "Express.js"]
+    items: ["FastAPI", "Flask", "React", "Node.js", "Express.js"]
   },
   {
     category: "Databases & Tools",
-    items: ["PostgreSQL", "Git", "GitHub", "Postman", "Render"]
+    items: ["PostgreSQL", "Docker", "MongoDB", "Git", "GitHub", "Postman", "Render"]
   },
   {
     category: "Engineering Practices",

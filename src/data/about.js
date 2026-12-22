@@ -1,5 +1,5 @@
 const aboutContent = [
-    `I am a software engineer with a background in building and scaling B2B SaaS products.`,
+    `I build memory infrastructure for AI agents. As lead software engineer and co-creator of Kairos, I built the API and dashboard for managing shared knowledge graphs. I also connected our MCP server to PostgreSQL to control which graphs each agent can access.`,
     `My path into engineering started at a hackathon in 2020 where my team built Dose,
     an award-winning medication reminder app. That spark led me to a career in tech strategy,
     where I spent over 4 years as Oracle Practice Lead.

@@ -1,56 +1,37 @@
+import HeadingSketch from '../components/HeadingSketch';
 import { useState } from 'react';
-import SkillTag from "../components/SkillTag";
+import SkillTag from '../components/SkillTag';
 import ProjectCard from '../components/ProjectCard';
-import projects from "../data/projects";
+import projects from '../data/projects';
 import '../styles/projects.css';
 
+const skills = [...new Set(projects.flatMap(project => project.skills))].sort();
+
 export default function Projects() {
-  const [highlightedSkill, setHighlightedSkill] = useState([]);
-
-  const handleSkillClick = (skill) => {
-    const skillSelected = highlightedSkill.includes(skill)
-
-    if (skillSelected){
-      const filteredSkills = highlightedSkill.filter( currentSkill => currentSkill !== skill)
-      setHighlightedSkill(filteredSkills)
-    } else {
-      setHighlightedSkill(prevSkills => [...prevSkills, skill])
-    }
-  };
-
-  const allSkills = [
-    ...new Set(projects.flatMap((project) => project.skills))
-  ].sort();
+  const [selected, setSelected] = useState([]);
+  const toggle = skill => setSelected(current => current.includes(skill)
+    ? current.filter(item => item !== skill)
+    : [...current, skill]);
+  const visible = projects.filter(project =>
+    !selected.length || project.skills.some(skill => selected.includes(skill)));
 
   return (
-    <div className="container projects-container">
-      <div className="projects-content">
-        <div className="skills-section">
-          <div className="skills-container">
-            {allSkills.map((skill) => (
-              <SkillTag
-                key={skill}
-                name={skill}
-                onClick={() => handleSkillClick(skill)}
-                isHighlighted={highlightedSkill.includes(skill)}
-              />
-            ))}
-          </div>
+    <div className="container">
+      <h1>Projects<HeadingSketch name="projects" /></h1>
+      <details className="filters">
+        <summary>Filter by technology {selected.length > 0 && `(${selected.length})`}</summary>
+        <div className="skills-container">
+          {skills.map(skill => (
+            <SkillTag key={skill} name={skill} onClick={() => toggle(skill)}
+              isHighlighted={selected.includes(skill)} />
+          ))}
         </div>
-
-        <div className="projects-section">
-          <h2 className="projects-title">{'/ Technical Projects'}</h2>
-          <div className="projects-grid">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                onSkillClick={handleSkillClick}
-                highlightedSkill={highlightedSkill}
-              />
-            ))}
-          </div>
-        </div>
+      </details>
+      {selected.length > 0 && <button className="reset" onClick={() => setSelected([])}>Clear filters</button>}
+      <div className="projects-list">
+        {visible.map(project => (
+          <ProjectCard key={project.title} project={project} onSkillClick={toggle} highlightedSkill={selected} />
+        ))}
       </div>
     </div>
   );

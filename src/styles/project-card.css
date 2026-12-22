@@ -1,138 +1,50 @@
-.project-card {
+.artwork {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  background: transparent;
-  border-radius: 0;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  border-radius: var(--cover-radius);
+  margin-bottom: 24px;
 }
-
-.project-card:hover {
-  transform: translateY(-8px);
+.kairos {
+  aspect-ratio: 1.9;
+  background: #141414 url('/graph.svg') center / 100% 100%;
 }
-
-/* Hover State for Image: Pop effect */
-.project-card:hover {
-  box-shadow: 0 10px 20px -15px rgba(111, 106, 195, 0.3);
-  transform: scale(1.02);
-}
-
-.project-card:hover {
-  filter: grayscale(0%) contrast(1) brightness(1);
-  mix-blend-mode: normal;
-  transform: scale(1.05);
-}
-/* --- Content Surface Styling --- */
-.project-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 1.75rem;
-  background-color: rgba(139, 92, 246, 0.05);
-  border-left: 2px solid var(--light-gray);
-  transition: all 0.3s ease;
-}
-
-.dark .project-content {
-  background-color: #161421;
-  border-left: 2px solid var(--dark-purple);
-}
-/* Hover & Highlight States */
-.project-card:hover .project-content {
-  background-color: var(--primary-white);
-  border-color: var(--primary-purple);
-  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
-}
-
-.dark .project-card:hover .project-content {
-  background-color: #1c192b;
-  border-color: var(--light-purple);
-}
-
-/* Highlighted (Filtered) Logic */
-.project-card.highlighted .project-content {
-  border-left: 4px solid var(--primary-purple);
-  background-color: var(--light-gray-purple);
-}
-
-.dark .project-card.highlighted .project-content {
-  border-left: 4px solid var(--light-purple);
-  background-color: rgba(111, 106, 195, 0.1);
-}
-
-/* --- Typography --- */
-.project-overline {
-  font-family: var(--font-subheading);
-  font-size: 0.75rem;
-  font-weight: 500;
+.kairos img { width: 44%; mix-blend-mode: screen; }
+.basket { background: #161826 url('/basketcase-requests.svg') center / 100% 100%; }
+.basket img { width: 62%; }
+.crumbs { background: #fbf9f5 url('/crumbs-ingredients.svg') center / 100% 100%; border: 1px solid #e7e1da; }
+.crumbs img { width: 46%; }
+.project-caption, .project-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+.project-caption { justify-content: space-between; margin-bottom: 12px; }
+.category {
+  display: block;
+  font: 600 12px/1.4 var(--display);
+  letter-spacing: .11em;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--dark-text);
-  margin-bottom: 0.25rem;
+  margin-bottom: 8px;
 }
-
-.dark .project-overline {
-  color: var(--light-purple);
+.project#kairos h3 { font-size: clamp(42px, 4.5vw, 76px); line-height: 1; }
+@media (min-width: 900px) {
+  .project#kairos, .projects-list .project:has(.artwork) {
+    display: grid;
+    grid-template-columns: 59% 1fr;
+    gap: 4%;
+    align-items: center;
+  }
+  .project#kairos .artwork, .projects-list .artwork {
+    margin-bottom: 0;
+    width: 100%;
+    min-height: 100%;
+  }
+  .project#kairos p { font-size: clamp(17px, 1.32vw, 22px); }
 }
-
-.dark .project-title {
-  color: var(--highlight-silver);
-}
-
-.project-description {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--primary-gray);
-  line-height: 1.6;
-}
-
-.dark .project-description {
-  color: var(--light-text);
-  opacity: 0.8;
-}
-
-.project-technologies {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-/* --- Footer Links --- */
-.project-links {
-  display: flex;
-  gap: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--light-gray);
-  margin-top: auto;
-}
-
-.dark .project-links {
-  border-top-color: rgba(211, 211, 232, 0.1);
-}
-
-.project-link-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--primary-purple);
-  transition: all 0.2s ease;
-}
-
-.dark .project-link-icon {
-  color: var(--light-text);
-}
-
-.project-link:hover .project-link-icon {
-  color: var(--dark-purple);
-  transform: translateY(-2px);
-}
-
-.dark .project-link:hover .project-link-icon {
-  color: var(--light-purple);
-}
-.project-link.disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-  pointer-events: none; /* Ensures it cannot be clicked */
+.project-links { font-size: 15px; }
+.project p { max-width: 72ch; }
+.project-technologies { margin-top: 20px; }
+@media (max-width: 740px) {
+  .kairos { aspect-ratio: 1.85; background-size: 140% 100%; }
+  .kairos img { width: 48%; }
 }

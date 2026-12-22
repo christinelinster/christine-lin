@@ -1,58 +1,16 @@
+.skills-container, .project-technologies, .skill-tags-wrapper, .role-skills, .role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .skill-tag {
-  font-family: var(--font-subheading);
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border: 1px solid var(--light-gray);
-  color: var(--primary-gray);
-  background-color: transparent;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  user-select: none;
+  border: 1px solid var(--rule);
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 14px;
+  color: var(--secondary);
 }
-
-.skill-tag.interactive {
-  cursor: pointer;
-}
-
-.skill-tag.interactive:hover {
-  border-color: var(--primary-purple);
-  color: var(--primary-purple);
-  background-color: rgba(139, 92, 246, 0.05);
-  transform: translateY(-1px);
-}
-
-.dark .skill-tag.skill-tag.interactive:hover {
-  border-color: var(--light-purple);
-  color: var(--light-purple);
-  background-color: rgba(167, 139, 250, 0.05);
-}
-
-.dark .skill-tag {
-  border-color: var(--dark-gray);
-  color: #9ca3af;
-}
-
-/* --- Highlighted State (When active/selected) --- */
-.skill-tag.highlighted {
-  background-color: var(--light-purple);
-  border-color: var(--primary-purple);
-  color: white;
-  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.2);
-}
-
-.dark .skill-tag.highlighted {
-  background-color: var(--dark-purple);
-  border-color: var(--primary-purple);
-  color: white;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.skill-tag.readonly {
-  cursor: default;
-  opacity: 0.9;
-  border: 1px solid transparent;
-}
+button.skill-tag:hover { border-color: var(--ink); }
+.skill-tag[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+span.skill-tag { border: none; padding: 0; }
+span.skill-tag:not(:last-child)::after { content: "·"; margin-left: 8px; }

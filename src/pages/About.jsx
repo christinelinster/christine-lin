@@ -1,5 +1,6 @@
+import HeadingSketch from '../components/HeadingSketch';
 import { Link } from "react-router-dom";
-import { ExternalLink } from 'lucide-react';
+import { Camera, ExternalLink, Film, Image } from 'lucide-react';
 import aboutContent from "../data/about";
 import skills from "../data/skills";
 import SkillTag from "../components/SkillTag";
@@ -12,7 +13,15 @@ export default function About() {
 
         {/* SECTION 1: BIO */}
         <div className="about-bio-section">
-          <h2 className="about-title">{'/ About Me'}</h2>
+          <h1>About me<HeadingSketch name="about" /></h1>
+          <div className="portrait">
+            <img src="/christine.webp" alt="Christine Lin skiing" />
+            <div className="gallery-placeholders" aria-hidden="true">
+              {[Camera, Image, Film].map((Icon, index) => (
+                <span key={index}><Icon strokeWidth={1.5} /></span>
+              ))}
+            </div>
+          </div>
 
           <div className="about-text">
             {aboutContent.map((paragraph, index) => (
@@ -25,7 +34,7 @@ export default function About() {
 
         {/* SECTION 2: SKILLS & CERTS */}
         <div className="about-skills-section">
-          <h3 className="about-skills-title">{'Technical Skills'}</h3>
+          <h3 id="skills" className="about-skills-title">Technical skills<HeadingSketch name="skills" /></h3>
 
           <div className="about-skills-grid">
             {skills.map((skillGroup, index) => (
@@ -36,8 +45,7 @@ export default function About() {
                     <SkillTag
                       key={item}
                       name={item}
-                      isHighlighted={false}
-                      onClick={() => { }}
+                      readonly
                     />
                   ))}
                 </div>
@@ -47,7 +55,7 @@ export default function About() {
 
           <div className="certifications-section">
             <h3 className="about-skills-title">
-              {'Certifications'}
+              Certifications<HeadingSketch name="certifications" />
             </h3>
             <div className="certifications-list">
 

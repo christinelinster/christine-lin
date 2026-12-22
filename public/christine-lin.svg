@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 68" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <title>Christine Lin</title>
+  <style>
+    svg { color: #191a1c }
+    @media (prefers-color-scheme: dark) { svg { color: #f8f7f4 } }
+  </style>
+  <g transform="rotate(-7 42 35)">
+    <path stroke-width="8" d="M39 20C27 6 5 20 6 40C7 59 27 64 41 51M57 23Q52 39 52 56Q65 57 78 53"/>
+    <path stroke-width="4" d="M22 34v3m13-3v3"/>
+    <path stroke-width="2.8" d="M25 41q3 5 7 0"/>
+    <path stroke-width="3" fill="currentColor" d="M57 19Q42 18 43 5Q56 6 57 19ZM59 19Q61 5 76 7Q74 19 59 19Z"/>
+  </g>
+</svg>

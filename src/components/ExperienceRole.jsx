@@ -1,15 +1,16 @@
 import SkillTag from './SkillTag';
 import '../styles/experience-role.css';
 
-export default function ExperienceRole({ title, company, period, overview, website, description = [], skills = [], links = [] }) {
+export default function ExperienceRole({ id, title, company, period, overview, website, description = [], skills = [], links = [] }) {
   return (
-    <div className="experience-role">
-      <dt className="role-title">{title}</dt>
-      {website
-        ? <a className='role-company' href={website}>{company} {period && `(${period})`} <span className="link-arrow">↗</span></a>
-        : <dd className="role-company">{company} {period && `(${period})`}</dd>
-      }
-
+    <div className="experience-role" id={id}>
+      <dt className="role-title">
+        {title}
+        <span className="role-company">
+          {website ? <a href={website}>{company} ↗</a> : company}
+          {period && <span>{period}</span>}
+        </span>
+      </dt>
 
       {overview && <dd className="role-overview">{overview}</dd>}
       {description.length > 0 && (
@@ -38,7 +39,7 @@ export default function ExperienceRole({ title, company, period, overview, websi
           ))}
         </dd>
       )}
-      <div className="role-skills">
+      <dd className="role-skills">
         {skills.map((skill) => (
           <SkillTag
             key={skill}
@@ -46,7 +47,7 @@ export default function ExperienceRole({ title, company, period, overview, websi
             readonly={true}
           />
         ))}
-      </div>
+      </dd>
     </div>
   );
 }

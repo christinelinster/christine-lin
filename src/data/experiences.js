@@ -1,35 +1,49 @@
 const experiences = [
   {
-    title: "Software Developer",
-    company: "Freelance",
-    period: "2025 - Present",
-    overview: "Helping local small businesses establish a digital footprint.",
-    description: [`Developing custom business websites for retail clients using React, implementing responsive design, SEO, and modern UI/UX principles
-`, `Collaborating with clients on requirements gathering and design iteration in Figma, translating business needs into technical solutions`],
-    skills: ["React", "Frontend Architecture", "Figma", "SEO & Performance", "Requirements Gathering"],
-    website: "https://christine-lin.vercel.app/"
+    id: "kairos",
+    title: "Lead Software Engineer & Co-creator",
+    company: "Kairos",
+    period: "2026",
+    overview: "I co-created Kairos, a self-hosted memory service that lets AI agents share knowledge and track how facts change over time.",
+    description: [
+      "I built the dashboard and API for creating shared knowledge graphs, inviting developers, and managing access.",
+      "I connected the MCP server to PostgreSQL so each agent can read and write only the graphs its developer has permission to use.",
+    ],
+    skills: ["Python", "PostgreSQL", "Neo4j", "MCP", "Docker"],
+    website: "https://kairos-memory.github.io/kairos-site/",
+    links: [{ label: "Kairos case study", url: "https://kairos-memory.github.io/kairos-site/#/case-study" }],
   },
   {
+    id: "open-source",
+    title: "Software Engineer",
+    company: "Open source & freelance",
+    period: "2025 - Present",
+    overview: "I contribute to open-source projects like Basketcase and Crumbs and build websites for clients including Signature Nails Boutique.",
+    description: [
+      "For Basketcase, I connected the React interface to FastAPI and wrote the logic that routes incoming HTTP requests to the right basket.",
+      "For Crumbs, I built the recipe retrieval pipeline behind Bitesize, including bulk recipe imports and support for vector and graph search.",
+      "As a freelancer, I worked with Signature Nails Boutique to design and build a responsive React site that showcases the salon’s services and helps local customers find it.",
+    ],
+    skills: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "MongoDB", "SEO"],
+    links: [
+      { label: "Basketcase", url: "https://github.com/QuackOverflow/basketcase" },
+      { label: "Crumbs", url: "https://github.com/christinelinster/crumbs" },
+      { label: "Signature Nails Boutique", url: "https://signaturenailsboutique.vercel.app" },
+    ],
+  },
+  {
+    id: "rediron",
     title: "Oracle Practice Lead",
     company: "RedIron Technologies",
     period: "2021 - 2025",
-    overview: `I collaborated closely with engineering, product, and Oracle Cloud teams
-                to launch and scale cloud-native retail software used by multinational retailers.`,
+    overview: "As Oracle Practice Lead, I served as both product manager and project manager. I worked alongside engineers to launch three SaaS products across eight multinational retailers.",
     description: [
-      `Spearheaded the Oracle Cloud partnership from inception, overseeing the technical roadmap and leading go-to-market execution to support the launch of 3 SaaS offerings across 8 multinational retailers.`,
-      `Accelerated time-to-market for RI Commerce, a retail management system,
-        on Oracle Cloud by bridging internal and Oracle teams for OCI enablement,
-        securing an 855-store deployment and $800K ARR`,
-      `Led Agile sprint cycles in JIRA for RI Transact,
-        a Progressive Web App,
-        coordinating user stories, backlog refinement,
-        and testing cycles to meet production deployment deadlines`,
-      `Defined solution positioning and technical documentation for
-        Pulse (formerly Enterprise X-Ray), an observability platform,
-        translating features into value propositions,
-        landing a 500-store pilot and rollout`
+      "I established the Oracle Cloud partnership and worked with engineers to set the product roadmap, prioritize the backlog, and plan releases.",
+      "I coordinated RedIron and Oracle teams on the RI Commerce rollout to 855 stores, securing $800K in annual recurring revenue.",
+      "I ran sprints for RI Transact, translating retailer needs into user stories and coordinating testing with engineers before deployment.",
+      "I wrote the technical documentation and product positioning for Pulse, formerly Enterprise X-Ray, helping secure a 500-store pilot and rollout.",
     ],
-    skills: ["Roadmap Planning", "Go-to-Market", "Agile (JIRA)", "Partnership Strategy", "Technical Documentation"],
+    skills: ["Product Management", "Project Management", "Roadmap Planning", "Agile (Jira)", "Oracle Cloud", "Technical Documentation"],
     links: [
 
       { label: "X-Ray Listing", url: "https://cloudmarketplace.oracle.com/marketplace/en_US/listing/154048406" },

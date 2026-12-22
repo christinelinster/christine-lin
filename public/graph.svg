@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 400" preserveAspectRatio="none">
+  <defs>
+    <pattern id="points" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r=".9" fill="#ffffff" opacity=".17"/>
+    </pattern>
+    <g id="network">
+      <path fill="none" stroke="#ffc639" stroke-opacity=".36" d="M-10 10 80 94 212 68 278 142 340 32 480 -20 M-10 212 80 94 145 240 278 142 415 195 340 32 212 68 188 -10 M-10 180 145 240 66 342 240 390 278 142 376 312 415 195 520 410 M-10 300 66 342 40 410 M145 240 240 390 376 312 460 430 M80 94 278 142"/>
+      <g fill="#ffcf54">
+        <circle cx="80" cy="94" r="6"/><circle cx="212" cy="68" r="4"/>
+        <circle cx="340" cy="32" r="7"/><circle cx="278" cy="142" r="9"/>
+        <circle cx="145" cy="240" r="11"/><circle cx="66" cy="342" r="4"/>
+        <circle cx="376" cy="312" r="6"/><circle cx="415" cy="195" r="3"/>
+        <circle cx="240" cy="390" r="7"/>
+      </g>
+      <g fill="none" stroke="#ffcf54" opacity=".5">
+        <circle cx="145" cy="240" r="18"/><circle cx="278" cy="142" r="16"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#points)"/>
+  <use xlink:href="#network"/>
+  <use xlink:href="#network" transform="rotate(180 700 200)"/>
+</svg>

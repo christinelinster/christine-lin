@@ -1,3 +1,4 @@
+import HeadingSketch from '../components/HeadingSketch';
 import "../styles/contact.css";
 import { Mail, MapPin, Linkedin, Github, ArrowRight } from 'lucide-react';
 
@@ -9,8 +10,7 @@ export default function Contact() {
 
           {/* Left Column: Message & Primary Action */}
           <div className="contact-main">
-            <h2 className="contact-label">/ Get In Touch</h2>
-            <h1 className="contact-title">Let's build something <br/>together.</h1>
+            <h1 className="contact-title">Let's build something <span className="sketch-tail">together.<HeadingSketch name="contact" /></span></h1>
             <p className="contact-description">
               I'm open to software engineering opportunities and collaborations.
               Whether you're hiring, have a question, or just want to connect, I'd love to hear from you!

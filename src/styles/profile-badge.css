@@ -1,0 +1,136 @@
+.badge-drop {
+  grid-area: 1 / 3 / 4 / 4;
+  display: flex;
+  flex-direction: column;
+  justify-self: end;
+  position: relative;
+  right: var(--lanyard-inset);
+  margin-bottom: clamp(12px, 2vw, 36px);
+  translate: 50% 0;
+  pointer-events: none;
+  width: min(59%, 23vh, 230px);
+  transform-origin: 50% 0;
+  --rest: 0deg;
+  --swing: 1.6deg;
+  container-type: inline-size;
+  z-index: 1;
+}
+.badge-drop::before {
+  content: "";
+  flex: 1;
+  align-self: center;
+  width: clamp(3px, .36vw, 5px);
+  margin: -12px 0 -2px;
+  background:
+    repeating-linear-gradient(35deg, transparent 0 2px, #ffffff54 2px 3px) left / 50% 100% no-repeat,
+    repeating-linear-gradient(-35deg, transparent 0 2px, #ffffff54 2px 3px) right / 50% 100% no-repeat,
+    linear-gradient(90deg, #252522, #686862 48%, #292925);
+  box-shadow: 0 0 0 .5px #92928a88;
+}
+.badge {
+  pointer-events: auto;
+  display: block;
+  position: relative;
+  padding-top: 26%;
+  --rest: 3deg;
+  rotate: var(--rest);
+  transform-origin: 50% 0;
+}
+.badge::before {
+  content: "";
+  position: absolute;
+  inset: 0 43% auto;
+  height: 34cqw;
+  z-index: 1;
+  border: 1.5cqw solid #292925;
+  box-shadow: inset 1px 0 #99988b, inset -1px 0 #99988b;
+  border-radius: 6cqw 6cqw 3cqw 3cqw;
+  background: radial-gradient(circle at 50% 10%, #ebe8df 2.5cqw, transparent 2.7cqw), #292925;
+}
+.badge-turn {
+  display: block;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.badge-card, .badge-back {
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fffdf4;
+  color: #20211f;
+  border: max(1px, 1.25cqw) solid;
+  border-radius: 8cqw;
+  box-shadow: 2cqw 2.5cqw 0 #20211f;
+  font-size: 8.2cqw;
+  line-height: 1.25;
+  padding: 6cqw 8cqw 7cqw;
+}
+.badge-slot { width: 28cqw; height: 4cqw; background: #20211f; border-radius: 4cqw; }
+.badge-card img {
+  margin: 7cqw 0 6cqw;
+  width: 62cqw;
+  aspect-ratio: 1;
+  border: 1cqw solid;
+  border-radius: 50%;
+}
+.badge-card strong { font-size: 13.5cqw; letter-spacing: -.05em; }
+.badge-foot {
+  margin-top: 8cqw;
+  padding-top: 5cqw;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px dashed;
+}
+.badge-card .badge-foot::before {
+  content: "";
+  width: 68%;
+  background: repeating-linear-gradient(90deg, currentColor 0 1cqw, transparent 1cqw 2cqw, currentColor 2cqw 4cqw, transparent 4cqw 6cqw, currentColor 6cqw 6.5cqw, transparent 6.5cqw 8cqw);
+}
+.badge-foot svg { width: 12cqw; height: 12cqw; }
+@media (max-width: 740px) {
+  .badge-drop { width: min(70%, 116px); --swing: 1deg; }
+  .badge { padding-top: 24%; }
+  .badge::before { height: 32cqw; }
+  .badge-card { padding-inline: 4cqw; font-size: 9.5cqw; }
+  .badge-card strong { font-size: 14.5cqw; }
+  .badge-card img { width: 52cqw; }
+}
+.badge-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  font-size: 10cqw;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: -.03em;
+}
+.badge-back .badge-foot { margin: 0; font-size: 9cqw; }
+.badge:focus-visible .badge-turn { transform: perspective(600px) rotateY(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .badge:hover .badge-turn { transform: perspective(600px) rotateY(180deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .badge-drop {
+    animation: badge-drop 900ms cubic-bezier(.26,.07,.25,1.06) backwards,
+               badge-swing 4.6s 900ms cubic-bezier(.37,0,.63,1) backwards;
+  }
+  /* The clip trails the strap at each change of direction. */
+  .badge { animation: badge-swing 4.6s 1040ms cubic-bezier(.37,0,.63,1) backwards; }
+  .badge-turn { transition: transform 740ms cubic-bezier(.42,0,.2,1); }
+}
+@keyframes badge-drop {
+  from { translate: 50% -105%; }
+  to { translate: 50% 0; }
+}
+@keyframes badge-swing {
+  from { rotate: 0deg; }
+  17% { rotate: calc(var(--rest) + var(--swing)); }
+  34% { rotate: calc(var(--rest) + -.62 * var(--swing)); }
+  51% { rotate: calc(var(--rest) + .38 * var(--swing)); }
+  68% { rotate: calc(var(--rest) + -.22 * var(--swing)); }
+  85% { rotate: calc(var(--rest) + .1 * var(--swing)); }
+  to { rotate: var(--rest); }
+}
