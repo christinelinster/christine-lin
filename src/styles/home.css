@@ -65,7 +65,12 @@
   color: var(--ink);
   text-wrap: balance;
 }
-.specialty p a { font-weight: 700; }
+.specialty p a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .15em;
+}
 .case-study {
   display: inline-flex;
   align-items: center;
