@@ -21,7 +21,7 @@ export default function DeskBooks() {
           <text transform="translate(89 34) rotate(4)" fill="#20211f" stroke="none">JavaScript</text>
         </g>
         <g transform="translate(25 196) rotate(-4)">
-          <use href="#book" color="#ffcb48"/>
+          <use href="#book" color="#a9c9a0"/>
           <text transform="translate(89 34) rotate(4)" fill="#20211f" stroke="none">Python</text>
         </g>
       </g>

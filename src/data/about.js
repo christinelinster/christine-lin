@@ -1,14 +1,8 @@
-const aboutContent = [
-    `I build memory infrastructure for AI agents. As lead software engineer and co-creator of Kairos, I built the API and dashboard for managing shared knowledge graphs. I also connected our MCP server to PostgreSQL to control which graphs each agent can access.`,
-    `My path into engineering started at a hackathon in 2020 where my team built Dose,
-    an award-winning medication reminder app. That spark led me to a career in tech strategy,
-    where I spent over 4 years as Oracle Practice Lead.
-    I managed product roadmaps in JIRA,
-    collaborated with engineering teams through Agile cycles,
-    and shipped cloud-native retail applications to multinational retailers.`,
-    `Working closely with engineers made one thing clear: I wanted to build the software myself.
-    To deepen my technical foundation, I completed Launch School’s mastery-based software engineering
-    curriculum (1,200+ hours) covering software fundamentals, object-oriented design, web application architecture,
-    and database design.`]
+const aboutContent = {
+  introduction: 'I’m Christine, a software engineer working across backend systems, cloud infrastructure, and AI.',
+  origin: 'My path into engineering started at a hackathon in 2020, where my team built Dose, an award-winning app that helped people remember to take their medication.',
+  perspective: 'My experience in finance and product management taught me to weigh the cost of a technical decision against what it actually solves for people. And as Oracle Practice Lead at RedIron, managing a project that reached 855 stores taught me to think about deployment from the first design conversation.',
+  interests: 'Outside of work, I snowboard, lift weights, play volleyball, and take photos. I love having something in my life that I’m a complete beginner at. Right now, that’s dance.',
+};
 
-export default aboutContent
+export default aboutContent;

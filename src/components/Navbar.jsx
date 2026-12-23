@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 import '../styles/navbar.css';
 
 export default function Navbar() {
-  const { pathname, key } = useLocation();
+  const { key } = useLocation();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const nav = useRef(null);
@@ -67,11 +67,7 @@ export default function Navbar() {
         </button>
         <div className={`nav-links ${open ? 'open' : ''}`} id="navigation">
           {compact && <Link to="/" onClick={() => setOpen(false)}>Home</Link>}
-          {pathname === '/' && <>
-            <a href="#work" onClick={() => setOpen(false)}>Projects</a>
-            <a href="#experience" onClick={() => setOpen(false)}>Experience</a>
-          </>}
-          {(pathname === '/' ? ['About', 'Contact'] : ['Projects', 'Experience', 'About', 'Contact']).map(label => (
+          {['Projects', 'Experience', 'About', 'Contact'].map(label => (
             <NavLink key={label} to={'/' + label.toLowerCase()} onClick={() => setOpen(false)}>
               {label}
             </NavLink>

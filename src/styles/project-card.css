@@ -26,7 +26,6 @@
   text-transform: uppercase;
   margin-bottom: 8px;
 }
-.project#kairos h3 { font-size: clamp(42px, 4.5vw, 76px); line-height: 1; }
 @media (min-width: 900px) {
   .project#kairos, .projects-list .project:has(.artwork) {
     display: grid;
@@ -39,7 +38,6 @@
     width: 100%;
     min-height: 100%;
   }
-  .project#kairos p { font-size: clamp(17px, 1.32vw, 22px); }
 }
 .project-links { font-size: 15px; }
 .project p { max-width: 72ch; }

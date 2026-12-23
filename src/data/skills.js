@@ -1,29 +1,14 @@
-// data/skills.js
-const skills = [
-  {
-    category: "AI & Memory Infrastructure",
-    items: ["MCP", "Knowledge graphs", "Vector search", "Neo4j", "pgvector"]
-  },
-  {
-    category: "Languages",
-    items: ["Python", "JavaScript","TypeScript", "SQL", "HTML", "CSS"]
-  },
-  {
-    category: "Frameworks & Libs",
-    items: ["FastAPI", "Flask", "React", "Node.js", "Express.js"]
-  },
-  {
-    category: "Databases & Tools",
-    items: ["PostgreSQL", "Docker", "MongoDB", "Git", "GitHub", "Postman", "Render"]
-  },
-  {
-    category: "Engineering Practices",
-    items: ["OOP", "TDD", "Agile (JIRA)", "RESTful APIs", "DB Design"]
-  },
-  {
-    category: "Product & Strategy",
-    items: ["Roadmap Planning", "Tech Requirements", "Figma"]
-  }
+export const coreSkills = [
+  { category: 'AI memory', items: ['MCP', 'Knowledge graphs', 'Vector search', 'pgvector'] },
+  { category: 'Backend', items: ['Python', 'FastAPI', 'Docker', 'Node.js'] },
+  { category: 'Data', items: ['PostgreSQL', 'Neo4j', 'SQL', 'MongoDB'] },
+  { category: 'Frontend', items: ['TypeScript', 'React', 'JavaScript', 'HTML & CSS'] },
 ];
 
-export default skills;
+export const allSkills = [
+  ...coreSkills,
+  { category: 'Languages & frameworks', items: ['Flask', 'Express.js'] },
+  { category: 'Tools & deployment', items: ['AWS', 'Git', 'GitHub', 'Postman', 'Render'] },
+  { category: 'Engineering practices', items: ['OOP', 'TDD', 'REST APIs', 'Database design'] },
+  { category: 'Product & strategy', items: ['Roadmap planning', 'Technical requirements', 'Agile (Jira)', 'Figma'] },
+];

@@ -1,4 +1,5 @@
 .socials {
+  color: var(--secondary);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

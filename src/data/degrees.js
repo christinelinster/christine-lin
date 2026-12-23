@@ -1,26 +1,12 @@
 const degrees = [
   {
-    title: "Software Engineering (Core Backend, Python Track)",
+    title: "Software Engineering",
     company: "Launch School",
-    overview: `
-              Completed the mastery-based Python Curriculum (1,200+ hours),
-              specializing in software fundamentals, Object-Oriented Programming,
-              Relational Database schema design (SQL), HTTP/Networked Applications,
-              and Web Application Architecture.
-              Assessment-based progression requiring 90%+ to demonstrate mastery and advance.`,
+    overview: "I completed Launch School’s Core Curriculum and Capstone program. The core curriculum included over 1,200 hours of study in Python, object-oriented programming, SQL, HTTP, and web application architecture.",
     skills: ["Python", "OOP", "PostgreSQL", "Database Design", "Web Architecture", "Unit Testing"],
     website:"https://launchschool.com/courses",
   },
-    {
-    title: "Full Stack Open",
-    company: "University of Helsinki",
-    overview: `
-              Currently completing an advanced modern web development curriculum focusing on React, Redux, Node.js,
-              and CI/CD pipelines to build production-grade full-stack applications.`,
-    skills: ["React", "Redux", "Node.js", "CI/CD", "REST APIs"],
-    website:"https://fullstackopen.com/en/",
-  },
-      {
+  {
     title: "HBA, Honors Business Administration",
     company: "Ivey Business School, Western University",
     overview: "SheHacksIV Winner (2020): Built award-winning medication reminder app",

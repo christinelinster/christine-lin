@@ -24,8 +24,10 @@
   --paper: #f8f7f4;
   --ink: #191a1c;
   --secondary: #52544f;
-  --rule: #d5d7d9;
-  --accent: #9d401b;
+  --rule: #d9cfc3;
+  --accent: #895b3e;
+  --accent-hover: #593823;
+  --highlight: #ede3d6;
   --cover-radius: clamp(32px, 5vw, 90px) 0;
   --handwriting: Caveat, cursive;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -50,17 +52,21 @@
   --paper: #14181c;
   --ink: #f8f8f3;
   --secondary: #bdc6ce;
-  --rule: #41474e;
-  --accent: #ffa77c;
+  --rule: #51443a;
+  --accent: #ddb892;
+  --accent-hover: #ffdbb6;
+  --highlight: #59412e;
 }
 
+::selection { background: var(--highlight); color: var(--ink); }
 * { box-sizing: border-box; }
 .main-content { overflow-x: clip; padding-top: var(--nav-height); }
 body, h1, h2, h3, h4, p, dl, dd { margin: 0; }
 a { color: inherit; text-decoration: none; }
+.link-arrow { width: .85em; height: .85em; vertical-align: -.06em; flex: none; }
 button { font: inherit; color: inherit; padding: 0; border: 0; background: none; cursor: pointer; }
 :is(a, button, summary):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-h1, h2, .about-skills-title {
+h1, h2 {
   font: 680 clamp(30px, 3.65vw, 64px)/1.1 var(--display);
   letter-spacing: -.045em;
 }
@@ -77,18 +83,23 @@ p, li, .role-overview { color: var(--secondary); line-height: 1.6; text-wrap: pr
   white-space: nowrap;
   letter-spacing: -.02em;
 }
-.main-content :is(.role-company a, .artifact-link, .project-links a, .section-head a,
-  .specialty a, .contact-link, .cta-button, .cert-title, .socials a, .job > span) {
+.main-content :is(.role-company a, .artifact-link, .project-links a, .contact-link,
+  .cta-button, .cert-item, .specialty p a, .about-text a, .more-filters) {
   color: var(--accent);
 }
-.role-company a, .artifact-link, .contact-link, .specialty p a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+.main-content :is(.role-company a, .artifact-link, .project-links a, .contact-link,
+  .cta-button, .cert-item, .specialty p a, .about-text a, .more-filters, .socials a, .switcher a):is(:hover, :focus-visible),
+:is(.nav-actions button, .navbar:not(.compact) .menu):is(:hover, :focus-visible) {
+  color: var(--accent-hover);
 }
-.cta-button { border-bottom: 1px solid; padding-bottom: 6px; }
+:is(.case-study, .section-head a, .switcher button, .nav-actions a, .compact .menu,
+  button.skill-tag):is(:hover, :focus-visible) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--paper);
+  outline-color: var(--accent-hover);
+}
 :is(.section-head, .project-links) a svg { width: 1.15em; height: 1.15em; }
-:is(.container, .wrap:not(.nav-inner)) a:not(.artwork, .badge):hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

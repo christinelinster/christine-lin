@@ -1,4 +1,4 @@
-.skills-container, .project-technologies, .skill-tags-wrapper, .role-skills, .role-links {
+.skills-container, .project-technologies, .role-skills, .role-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -10,7 +10,6 @@
   font-size: 14px;
   color: var(--secondary);
 }
-button.skill-tag:hover { border-color: var(--ink); }
 .skill-tag[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 span.skill-tag { border: none; padding: 0; }
 span.skill-tag:not(:last-child)::after { content: "·"; margin-left: 8px; }

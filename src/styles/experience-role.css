@@ -1,7 +1,5 @@
 .experience-role {
   scroll-margin-top: 24px;
-  border-top: 1px solid var(--rule);
-  padding: 34px 0;
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 16px 5%;

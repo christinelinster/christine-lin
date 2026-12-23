@@ -7,10 +7,10 @@
 .nav-inner { height: var(--nav-height); justify-content: space-between; font-size: 15px; }
 .home-link img { width: 58px; height: auto; }
 .nav-links { gap: clamp(24px, 3vw, 56px); }
-.nav-links :is(.active, a:hover) { text-decoration: underline; text-underline-offset: 6px; }
+.nav-links .active { color: var(--accent); }
+.nav-links > a:is(:hover, :focus-visible) { color: var(--accent-hover); }
 .nav-actions { gap: 20px; }
 .nav-actions a { border-radius: 30px; border: 1px solid; padding: 10px 17px; gap: 6px; }
-.nav-actions a:hover { background: var(--ink); color: var(--paper); }
 .menu { display: none; }
 @media (min-width: 821px) {
   .nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
@@ -43,7 +43,6 @@
   border: 1px solid var(--paper);
 }
 .compact .menu svg { width: 18px; }
-.compact .menu:focus-visible { outline-color: var(--ink); }
 .menu[aria-expanded=true] + .nav-links {
   display: grid;
   position: absolute;
@@ -56,19 +55,26 @@
   background: var(--paper);
   border: 1px solid var(--rule);
   box-shadow: 0 10px 30px #0001;
-  font-size: 19px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -.035em;
 }
 .compact .nav-links.open { top: calc(100% + 8px); border-radius: 18px; }
 .nav-links.open > a { padding-block: 12px; }
-.nav-links.open > * + * { border-top: 1px solid var(--rule); }
 
 .compact .nav-actions {
   margin: 0;
-  padding-block: 12px 4px;
-  font-size: 15px;
+  justify-self: stretch;
+  padding-block: 6px 4px;
   justify-content: space-between;
 }
-.compact .nav-actions button { width: 44px; height: 44px; }
+.compact .nav-actions button { width: 44px; height: 44px; justify-content: flex-start; }
+.compact .nav-actions a {
+  padding: 7px 12px;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: -.015em;
+}
 
 /* The cord hangs midway between the theme toggle and Resume. */
 @media (min-width: 821px) {

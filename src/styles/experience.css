@@ -1,2 +1,2 @@
-.experience-list { margin-top: 36px; }
+.experience-list { display: grid; gap: clamp(48px, 5vw, 76px); margin-top: 36px; }
 .section + .section { margin-top: 64px; }

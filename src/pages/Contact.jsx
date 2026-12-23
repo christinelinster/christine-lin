@@ -1,6 +1,7 @@
+import LinkArrow from '../components/LinkArrow';
 import HeadingSketch from '../components/HeadingSketch';
 import "../styles/contact.css";
-import { Mail, MapPin, Linkedin, Github, ArrowRight } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github } from 'lucide-react';
 
 export default function Contact() {
   return (
@@ -17,7 +18,7 @@ export default function Contact() {
             </p>
 
             <a href="mailto:lin.christine19@gmail.com" className="cta-button">
-              Send Message <span className="arrow">→</span>
+              Send Message <LinkArrow />
             </a>
           </div>
 

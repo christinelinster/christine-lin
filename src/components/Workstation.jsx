@@ -1,5 +1,6 @@
 import TrackingEyes from './TrackingEyes';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowLeft, ArrowRight } from 'lucide-react';
 import DeskBooks from './DeskBooks';
 
@@ -16,7 +17,7 @@ function Keyboard() {
             const x = col * 24 + (row === 4 && col > 3 ? 144 : 0);
             const accent = (!row && !col) || (row === 2 && col === 12);
             return <rect key={col} x={x} width={space ? 166 : 22} height="20" rx="4"
-              fill={accent ? '#ffbc26' : row === 4 && !space ? '#aaa89f' : '#faf8ed'} />;
+              fill={accent ? '#94ba96' : row === 4 && !space ? '#aaa89f' : '#faf8ed'} />;
           })}
         </g>
       ))}
@@ -24,8 +25,7 @@ function Keyboard() {
   );
 }
 
-function Desk({ project }) {
-  const logoWidth = project.artwork === 'crumbs' ? 148 : 196;
+function Desk({ slide }) {
   return (
     <svg viewBox="0 0 720 570" className="desk" fill="none"
       stroke="#20211f" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
@@ -51,23 +51,20 @@ function Desk({ project }) {
         <rect width="364" height="320" rx="21" fill="#ece9db"/>
         <rect x="21" y="20" width="322" height="227" rx="24" fill="#bdbbac"/>
         <path d="M27 238 56 212H308L336 238Q334 247 315 247H49Q34 247 27 238Z" fill="#fffdf0" stroke="none"/>
-        <a href={'#' + project.artwork} aria-label={`View ${project.title} project`}>
-          <rect x="34" y="32" width="296" height="202" rx="27"
-            fill={project.artwork === 'crumbs' ? '#fbf9f5' : '#171916'} />
-          <image href={project.background} x="39" y="49" width="286" height="168" preserveAspectRatio="none" />
-          <image className={project.artwork === 'kairos' ? 'screen-blend' : undefined}
-            href={project.logo} x={182 - logoWidth / 2} y="102" width={logoWidth} height="61" />
+        <a href={slide.section} aria-label={`View ${slide.label}`}>
+          <rect x="34" y="32" width="296" height="202" rx="27" fill="#171916" />
+          <g key={slide.label}>{slide.screen}</g>
           <rect x="34" y="32" width="296" height="202" rx="27" fill="url(#scan)"/>
           <path d="M48 79Q46 43 83 45" stroke="#fff" opacity=".28" strokeWidth="5"/>
         </a>
         <rect x="214" y="272" width="122" height="9" rx="4" fill="#242520"/>
         <rect x="304" y="290" width="28" height="8" rx="2" fill="#a5a49a"/>
-        <circle cx="34" cy="281" r="6" fill="#ffce38"/>
+        <circle cx="34" cy="281" r="6" fill="#65d89a"/>
         <path d="M50 281H80" strokeWidth="5"/>
         {/* A note pinned to the edge of the bezel */}
         <g transform="translate(347 206) rotate(-12)">
-          <path d="M0 0H83V74L70 84H0Z" fill="#ffda59"/>
-          <path d="M70 84V72H83" fill="#fff0aa"/>
+          <path d="M0 0H83V74L70 84H0Z" fill="#c3e2b8"/>
+          <path d="M70 84V72H83" fill="#e4f3dc"/>
           <path d="M21 -5H62V8H21Z" fill="#eee4c4" strokeWidth="1" />
           <TrackingEyes x={41} y={34} />
           <path d="M20 46Q40 75 63 45" strokeWidth="4"/>
@@ -79,13 +76,13 @@ function Desk({ project }) {
         <rect width="66" height="91" rx="29" fill="#a4a297"/>
         <rect x="-5" y="-4" width="64" height="84" rx="28" fill="#ebe9da"/>
         <path d="M-4 29H58M27 -4V29"/>
-        <rect x="23" y="7" width="8" height="16" rx="4" fill="#ffc436"/>
+        <rect x="23" y="7" width="8" height="16" rx="4" fill="#70b797"/>
       </g>
       {/* Coffee and steam */}
       <g transform="translate(567 320)">
         <path d="M77 33C137 3 126 86 79 74" strokeWidth="19"/>
-        <path d="M77 33C137 3 126 86 79 74" stroke="#f3eddb" strokeWidth="12"/>
-        <path d="M0 15 4 79C4 105 83 105 83 79L87 15Z" fill="#ffca3c"/>
+        <path d="M77 33C137 3 126 86 79 74" stroke="#86bea3" strokeWidth="12"/>
+        <path d="M0 15 4 79C4 105 83 105 83 79L87 15Z" fill="#86bea3"/>
         <ellipse cx="43.5" cy="15" rx="43.5" ry="15" fill="#fff6d7"/>
         <ellipse cx="43.5" cy="19" rx="34" ry="9" fill="#423124"/>
         <path d="M17 44 8 51 17 59M45 44 54 51 45 59M35 40 27 63"/>
@@ -96,18 +93,50 @@ function Desk({ project }) {
   );
 }
 
-export default function Workstation({ projects }) {
+export default function Workstation({ kairos }) {
   const [index, setIndex] = useState(0);
-  const project = projects[index];
-  const change = step => setIndex(current => (current + step + projects.length) % projects.length);
+  const slides = [
+    {
+      label: 'Kairos',
+      section: '#kairos',
+      screen: (
+        <>
+          <image href={kairos.background} x="39" y="49" width="286" height="168" preserveAspectRatio="none" />
+          <image className="screen-blend" href={kairos.logo} x="84" y="102" width="196" height="61" />
+        </>
+      ),
+      caption: <>I co-created <a href="#kairos">Kairos</a>, a shared memory layer for AI agents, and served as its lead software engineer.</>,
+      action: <a className="case-study" href={kairos.live}>Read the Kairos case study <ArrowRight size={18} /></a>,
+    },
+    {
+      label: 'RedIron',
+      section: '#role-rediron',
+      screen: <image href="/rediron.png" x="60" y="105" width="244" height="56" />,
+      caption: <>As Oracle Practice Lead at <a href="#role-rediron">RedIron</a>, I managed product roadmaps and led project delivery for three retail SaaS products.</>,
+      action: <Link className="case-study" to="/experience#rediron">Explore my role at RedIron <ArrowRight size={18} /></Link>,
+    },
+    {
+      label: 'Open source',
+      section: '#role-open-source',
+      screen: <image href="/open-source.svg" x="111" y="62" width="142" height="142" />,
+      caption: <>I build <a href="#role-open-source">open-source software</a>, from webhook inspection in Basketcase to recipe search in Crumbs.</>,
+      action: <Link className="case-study" to="/experience#open-source">See my contributions <ArrowRight size={18} /></Link>,
+    },
+  ];
+  const slide = slides[index];
+  const change = step => setIndex(current => (current + step + slides.length) % slides.length);
 
   return (
     <>
-      <Desk project={project} />
-      <div className="switcher" role="group" aria-label="Featured projects">
-        <button aria-label="Previous project" onClick={() => change(-1)}><ArrowLeft /></button>
-        <a href={'#' + project.artwork} aria-live="polite">{project.title} <ArrowDownRight size={18} /></a>
-        <button aria-label="Next project" onClick={() => change(1)}><ArrowRight /></button>
+      <Desk slide={slide} />
+      <div className="switcher" role="group" aria-label="Career highlights">
+        <button aria-label="Previous highlight" onClick={() => change(-1)}><ArrowLeft /></button>
+        <a href={slide.section}>{slide.label} <ArrowDownRight size={18} /></a>
+        <button aria-label="Next highlight" onClick={() => change(1)}><ArrowRight /></button>
+      </div>
+      <div className="specialty" aria-live="polite" aria-atomic="true">
+        <p>{slide.caption}</p>
+        {slide.action}
       </div>
     </>
   );

@@ -23,7 +23,7 @@
   letter-spacing: -.018em;
   text-transform: uppercase;
 }
-.intro h1 span { color: #bc501e; }
+.intro h1 span { color: var(--accent); }
 .desk {
   width: 100%;
   overflow: visible;
@@ -33,7 +33,7 @@
   z-index: 1;
 }
 .desk .screen-blend { mix-blend-mode: screen; }
-.desk a:focus-visible { outline-color: #bc501e; }
+.desk a:focus-visible { outline-color: var(--accent-hover); }
 .switcher, .switcher button, .switcher a {
   display: flex;
   align-items: center;
@@ -51,7 +51,6 @@
   border-radius: 50%;
   border: 1px solid var(--rule);
 }
-.switcher button:hover { background: var(--ink); color: var(--paper); }
 .switcher a { gap: 5px; font-size: 18px; font-weight: 650; width: 148px; }
 .specialty {
   grid-column: 1 / -1;
@@ -67,36 +66,75 @@
   text-wrap: balance;
 }
 .specialty p a { font-weight: 700; }
-.specialty > a {
-  display: flex;
-  flex-wrap: wrap;
+.case-study {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0 1em;
-  margin-top: 12px;
-  font: 500 clamp(13px, 1vw, 16px)/1.7 var(--mono);
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 22px;
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.kairos-feature {
+  display: grid;
+  align-items: center;
+  gap: 28px 5%;
+  margin-block: clamp(28px, 4vw, 72px) clamp(48px, 6vw, 96px);
+}
+.kairos-feature .artwork { margin: 0; width: 100%; }
+.kairos-feature h3 { font-size: clamp(40px, 4.5vw, 76px); }
+.kairos-feature p { margin: 14px 0; }
+.kairos-feature .cta-button { font-weight: 600; margin-top: 6px; }
+@media (min-width: 900px) {
+  .kairos-feature { grid-template-columns: 54% 1fr; }
+  .kairos-feature .artwork { min-height: 100%; }
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 3vw;
+}
+.skills-grid h3 { font-size: clamp(18px, 1.55vw, 25px); letter-spacing: -.025em; }
+.skills-grid ul { margin: 10px 0 0; padding: 0; list-style: none; }
+@media (max-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 #work, .project { scroll-margin-top: 30px; }
-#work, #experience { border-top: 1px solid var(--rule); }
+#skills, #work, #experience { display: flow-root; }
+#skills { margin-top: clamp(36px, 4vw, 72px); }
 #experience { margin-top: clamp(56px, 7vw, 120px); }
 .section-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin: clamp(28px, 3vw, 60px) 0 clamp(26px, 3vw, 56px);
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(18px, 2vw, 36px);
+  margin: clamp(28px, 3vw, 60px) 0 clamp(36px, 4vw, 72px);
+}
+.section-head a {
+  border: 1px solid currentColor;
+  border-radius: 30px;
+  padding: 0 16px;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 550;
 }
 .featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 3vw; }
-.featured .project:first-child { grid-column: 1 / -1; }
-.job { display: grid; grid-template-columns: 32% 1fr auto; gap: 4%; padding: 28px 0; border-top: 1px solid var(--rule); align-items: center; }
+.job { display: grid; grid-template-columns: 32% 1fr auto; gap: 4%; align-items: center; }
+.job + .job { margin-top: clamp(36px, 4vw, 60px); }
 .job strong { font-size: clamp(22px, 2vw, 34px); font-weight: 650; letter-spacing: -.035em; }
 .job span { display: flex; align-items: center; gap: 6px; color: var(--secondary); }
+.job svg { color: var(--accent); }
+.job:is(:hover, :focus-visible) :is(strong, svg) { color: var(--accent-hover); }
 .job strong { display: block; margin-bottom: 6px; text-wrap: balance; }
 @media (max-width: 740px) {
   .intro { grid-template-columns: 23% 46% 31%; grid-template-rows: auto auto 39vw; }
   .desk { margin-top: -4vw; width: 94%; }
 
   .greeting { font-size: min(7vw, 34px); margin-right: 7%; }
-  .section-head a { font-size: clamp(11px, 3.3vw, 13px); }
+  .section-head a { font-size: 13px; padding-inline: 12px; min-height: 38px; }
   .featured { grid-template-columns: 1fr; gap: 40px; }
   .job { grid-template-columns: 1fr; gap: 12px; font-size: 16px; }
 }
@@ -109,6 +147,6 @@
   .specialty { margin-top: 14px; }
 }
 
-@media (max-width: 440px) {
-  .specialty > a { max-width: 210px; margin-inline: auto; }
+@media (max-width: 560px) {
+  .section-head { flex-direction: column; align-items: flex-start; gap: 20px; }
 }

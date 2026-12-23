@@ -1,10 +1,9 @@
-.filters { margin-bottom: 16px; }
-.filters summary { cursor: pointer; width: fit-content; }
-.skills-container { margin-top: 18px; }
-.reset { text-decoration: underline; }
+.filters .skill-tag { min-height: 38px; padding-inline: 15px; }
+.more-filters { min-height: 38px; padding-inline: 8px; font-size: 14px; }
+#other-filters[hidden] { display: none; }
+#other-filters { margin-top: 12px; }
 .projects-list { display: grid; gap: 54px; margin-top: 36px; }
 .projects-list .artwork:not(.kairos) { aspect-ratio: 2.3; }
-.projects-list .project + .project { border-top: 1px solid var(--rule); padding-top: 40px; }
 @media (max-width: 740px) {
   .projects-list .artwork:not(.kairos) { aspect-ratio: 2.1; }
 }

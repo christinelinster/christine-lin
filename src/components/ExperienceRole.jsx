@@ -1,3 +1,4 @@
+import LinkArrow from './LinkArrow';
 import SkillTag from './SkillTag';
 import '../styles/experience-role.css';
 
@@ -7,7 +8,7 @@ export default function ExperienceRole({ id, title, company, period, overview, w
       <dt className="role-title">
         {title}
         <span className="role-company">
-          {website ? <a href={website}>{company} ↗</a> : company}
+          {website ? <a href={website}>{company} <LinkArrow /></a> : company}
           {period && <span>{period}</span>}
         </span>
       </dt>
@@ -34,7 +35,7 @@ export default function ExperienceRole({ id, title, company, period, overview, w
               className="artifact-link"
             >
               {link.label}
-              <span className="link-arrow">↗</span>
+              <LinkArrow />
             </a>
           ))}
         </dd>
